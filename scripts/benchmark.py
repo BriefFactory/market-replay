@@ -60,7 +60,12 @@ class MemoryCounters(ctypes.Structure):
 def measure(command):
     start = time.perf_counter()
     child = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    out, err = child.communicate(timeout=120)
+    try:
+        out, err = child.communicate(timeout=120)
+    except subprocess.TimeoutExpired:
+        child.kill()
+        child.communicate()
+        raise
     elapsed = time.perf_counter() - start
     if child.returncode:
         raise RuntimeError(err.decode(errors="replace"))

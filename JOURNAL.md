@@ -2,7 +2,7 @@
 
 `market-journal` stores finite, frozen Kalshi/Coinbase JSONL exports in a local
 SQLite database. It preserves original bytes and a verified progress checkpoint
-so an interrupted import can be reconciled without quietly duplicating pages.
+so an interrupted import can be reconciled without duplicating pages.
 Its exports feed the existing validator, replay CLI and browser workbench.
 It does not collect from an exchange or certify a profitable strategy.
 
@@ -11,6 +11,7 @@ It does not collect from an exchange or certify a profitable strategy.
 From this folder, using a **new** database and output path:
 
 ```powershell
+New-Item -ItemType Directory -Force local-results | Out-Null
 .\Journal.ps1 init --db local-results/my-journal.sqlite
 .\Journal.ps1 import --db local-results/my-journal.sqlite --source demo --input examples/mixed.jsonl --page-records 2
 .\Journal.ps1 verify --db local-results/my-journal.sqlite --source demo

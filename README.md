@@ -156,6 +156,14 @@ inspect both the exit code and warnings; zero is not trading clearance.
 
 ## Verify and learn
 
+Python helpers use the standard library and require Python 3.11 or newer.
+Run the offline backup and process-cleanup regression check from a fresh clone:
+
+```sh
+python scripts/check_review_fixes.py
+```
+
+
 ```powershell
 cargo test --locked --features lab
 cargo clippy --all-targets --locked --features lab -- -D warnings

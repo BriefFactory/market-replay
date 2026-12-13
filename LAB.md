@@ -143,6 +143,7 @@ Example manifest for two finite synthetic JSONL pages on your own local server:
 Create an owned journal first, then collect:
 
 ```powershell
+New-Item -ItemType Directory -Force local-results | Out-Null
 .\Journal.ps1 init --db local-results/collection.sqlite
 .\Lab.ps1 collect --manifest my-manifest.json --spool local-results/new-spool --db local-results/collection.sqlite
 .\Journal.ps1 export --db local-results/collection.sqlite --source demo-pages --output local-results/new-export.jsonl
