@@ -1,0 +1,19 @@
+{
+  "config":{"starting_cash":"5000","deployment_cap":"4500","cash_floor":"500"},
+  "events":[
+    {"id":"submit-buy","ts_ms":1000,"event":{"kind":"submit","order_id":"B","instrument":"DEMO","side":"buy","quantity":"10","limit_price":"100","fee_budget":"2","latency_ms":10}},
+    {"id":"double-spend","ts_ms":1001,"event":{"kind":"submit","order_id":"B2","instrument":"DEMO","side":"buy","quantity":"40","limit_price":"100","fee_budget":"0","latency_ms":0}},
+    {"id":"pre-live","ts_ms":1005,"event":{"kind":"fill","order_id":"B","execution_id":"early","quantity":"1","price":"99","fee":"0.1","settle_ts_ms":1005}},
+    {"id":"partial-one","ts_ms":1010,"event":{"kind":"fill","order_id":"B","execution_id":"b1","quantity":"4","price":"99","fee":"0.5","settle_ts_ms":1010}},
+    {"id":"cancel","ts_ms":1011,"event":{"kind":"cancel","order_id":"B","latency_ms":10}},
+    {"id":"partial-two","ts_ms":1015,"event":{"kind":"fill","order_id":"B","execution_id":"b2","quantity":"2","price":"100","fee":"0.5","settle_ts_ms":1015}},
+    {"id":"too-late","ts_ms":1021,"event":{"kind":"fill","order_id":"B","execution_id":"late","quantity":"1","price":"99","fee":"0.1","settle_ts_ms":1021}},
+    {"id":"submit-sell","ts_ms":1022,"event":{"kind":"submit","order_id":"S","instrument":"DEMO","side":"sell","quantity":"6","limit_price":"105","fee_budget":"2","latency_ms":0}},
+    {"id":"double-sell","ts_ms":1023,"event":{"kind":"submit","order_id":"S2","instrument":"DEMO","side":"sell","quantity":"1","limit_price":"105","fee_budget":"0","latency_ms":0}},
+    {"id":"sell","ts_ms":1024,"event":{"kind":"fill","order_id":"S","execution_id":"s1","quantity":"6","price":"110","fee":"1","settle_ts_ms":1100}},
+    {"id":"repeat-sell","ts_ms":1024,"event":{"kind":"fill","order_id":"S","execution_id":"s1","quantity":"6","price":"110","fee":"1","settle_ts_ms":1100}},
+    {"id":"too-early-pay","ts_ms":1025,"event":{"kind":"withdraw","amount":"50"}},
+    {"id":"settled","ts_ms":1100,"event":{"kind":"advance"}},
+    {"id":"paid","ts_ms":1101,"event":{"kind":"withdraw","amount":"50"}}
+  ]
+}

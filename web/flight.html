@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flight recorder · Recorded best bid</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 "IBM Plex Mono",Consolas,monospace;color:#edf4f3;background:#102324}
+*{box-sizing:border-box}body{max-width:880px;margin:auto;padding:clamp(1rem,5vw,4rem)}h1{font:600 clamp(2rem,6vw,3.5rem)/1.08 "Atkinson Hyperlegible Next",system-ui,sans-serif;margin:.3em 0}.context,dt,small{color:#afc4c3}.books{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;border-block:1px solid #496366;margin:1.8rem 0;padding:1rem 0}dd{font-size:clamp(1.4rem,5vw,3rem);margin:0;color:#78dfc9}.clock{font-size:1.3rem}.controls{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}button{font:inherit;background:#e5f3eb;color:#122421;border:0;border-radius:.3rem;padding:.5rem .85rem;cursor:pointer}button:disabled{opacity:.45}input{width:100%;accent-color:#78dfc9;margin:1.2rem 0}small{display:block}output{font-weight:bold}.state{min-height:3em}
+</style>
+<main>
+<p class="context">Kalshi · DEMO · Synthetic capture</p>
+<h1>What did the trader know?</h1>
+<p>A quote can change at the exchange seconds before the trader receives it. Step through the capture.</p>
+<div class="books"><dl><dt>Exchange best bid</dt><dd id="exchange"></dd><small id="source"></small></dl><dl><dt>Trader’s recorded best bid</dt><dd id="trader"></dd><small id="receipt"></small></dl></div>
+<label class="clock" for="position">Replay clock <output id="clock"></output> UTC</label>
+<input id="position" type="range" min="0" value="0" step="1">
+<div class="controls"><button id="prev">← Earlier</button><button id="next">Later →</button></div>
+<p class="state" id="note" aria-live="polite"></p>
+</main>
+<script>
+const frames=__FRAMES__;
+const el=id=>document.getElementById(id);
+const slider=el('position');
+slider.max=frames.length-1;
+const clock=ms=>new Date(ms).toISOString().slice(11,23);
+function update(){
+ const i=Number(slider.value), f=frames[i];
+ el('clock').textContent=clock(f.at_ms);
+ for(const [k,label,field] of [['exchange','source','exchange_ms'],['trader','receipt','receipt_ms']]){
+  const b=f[k]; el(k).textContent=b.bid?Math.round(Number(b.bid[0])*100)+'¢':'Unknown';
+  el(label).textContent=typeof b[field]==='number'?(k==='exchange'?'Exchange stamp ':'Receipt stamp ')+clock(b[field]):'';
+ }
+ el('prev').disabled=i===0; el('next').disabled=i===frames.length-1;
+ el('note').textContent=['The 44¢ bid is in transit. A strategy acting now has seen only 41¢.',
+ 'The update arrives. Both timelines now show 44¢.',
+ 'Sequence 3 is missing. The observed gap makes both books unreliable.',
+ 'A new snapshot establishes the book again at 43¢.'][i];
+}
+slider.oninput=update;
+for(const [id,step] of [['prev',-1],['next',1]]) el(id).onclick=()=>{slider.value=Number(slider.value)+step;update()};
+update();
+</script>
+</html>

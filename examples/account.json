@@ -1,0 +1,13 @@
+{
+  "config": {"starting_cash":"5000","deployment_cap":"4500","cash_floor":"500"},
+  "events": [
+    {"id":"buy","ts_ms":1000,"event":{"kind":"buy","instrument":"DEMO","quantity":"10","price":"100","fee":"1"}},
+    {"id":"sell-first","ts_ms":1100,"event":{"kind":"sell","instrument":"DEMO","quantity":"5","price":"120","fee":"1","settle_ts_ms":1300}},
+    {"id":"too-early","ts_ms":1200,"event":{"kind":"withdraw","amount":"50"}},
+    {"id":"settle-first","ts_ms":1300,"event":{"kind":"advance"}},
+    {"id":"withdraw","ts_ms":1400,"event":{"kind":"withdraw","amount":"50"}},
+    {"id":"mark","ts_ms":1400,"event":{"kind":"value","prices":{"DEMO":"120"}}},
+    {"id":"sell-last","ts_ms":1500,"event":{"kind":"sell","instrument":"DEMO","quantity":"5","price":"90","fee":"1","settle_ts_ms":1600}},
+    {"id":"settle-last","ts_ms":1600,"event":{"kind":"advance"}}
+  ]
+}

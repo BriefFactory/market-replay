@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Market Replay · Execution lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Market Replay home"><span class="mark">MR</span><span>Market Replay<small>RESEARCH WORKBENCH</small></span></a>
+    <div class="header-actions"><span class="local-indicator">Local only</span><button id="review-mode" class="quiet">Review saved report</button><button id="load-demo" class="quiet">Load synthetic demo</button></div>
+  </header>
+  <main>
+    <div class="page-heading"><div><p class="eyebrow">KALSHI + COINBASE</p><h1>Execution lab</h1><p class="subtitle">One recording. Different sizes and delays. Every outcome stays visible.</p></div><button id="run" class="primary">Run scenario batch <span aria-hidden="true">↗</span></button></div>
+    <div id="message" class="message" role="status" aria-live="polite">Loading the local synthetic example…</div>
+    <div id="error" class="error" role="alert" hidden></div>
+    <section id="saved-review" class="panel" hidden>
+      <label class="file-label" for="saved-file"><strong>Open a saved Rust report</strong><span>Validation, batch or cash reconciliation JSON · up to 8 MiB</span><input id="saved-file" type="file" accept=".json,application/json"></label>
+      <div id="review-summary" aria-live="polite"></div>
+      <pre id="review-details"></pre>
+    </section>
+    <section class="metrics" aria-label="Batch summary">
+      <div><span>Records checked</span><strong id="metric-records">—</strong></div><div><span>Scenarios</span><strong id="metric-scenarios">—</strong></div><div><span>Complete depth</span><strong id="metric-complete">—</strong></div><div><span>Partial / unknown</span><strong id="metric-other">—</strong></div>
+    </section>
+    <div class="workspace">
+      <aside class="panel inputs" aria-label="Recording and scenario inputs">
+        <div class="panel-heading"><h2>Inputs</h2><span id="data-kind" class="tag">Synthetic</span></div>
+        <label class="file-label" for="recording-file"><strong>Choose a recording</strong><span>JSONL · up to 4 MiB in the browser</span><input id="recording-file" type="file" accept=".jsonl,.ndjson,.txt"></label>
+        <p id="file-name" class="file-name">Embedded mixed-market demo</p>
+        <details><summary>Inspect or edit recording</summary><label for="tape" class="sr-only">Recorded JSONL events</label><textarea id="tape" rows="9" spellcheck="false"></textarea></details>
+        <div class="input-heading"><h3>Scenario definitions</h3><span>32 max</span></div>
+        <label for="requests" class="hint">JSON array. Prices and quantities remain exact decimal strings.</label>
+        <textarea id="requests" rows="13" spellcheck="false"></textarea>
+        <div class="add-scenario"><h3>Add a variation of the selected row</h3><div class="field-row"><label>Quantity<input id="quantity" inputmode="decimal" value="10"></label><label>Delay (ms)<input id="delay" type="number" min="0" step="1" value="200"></label></div><button id="add-scenario" class="secondary">Add scenario</button><p class="hint">Keeps its market, action, decision time and maximum age.</p></div>
+        <p class="boundary-note">Recordings stay on this computer. No exchange connection, orders, or uploads to a hosted service.</p>
+      </aside>
+      <section class="results" aria-label="Scenario results">
+        <div class="panel table-panel"><div class="panel-heading"><div><h2>Scenario comparison</h2><p class="hint">Independent depth scenarios. Liquidity is not shared between rows.</p></div><button id="download" class="quiet" disabled>Export JSON</button></div>
+          <div class="table-scroll"><table><thead><tr><th scope="col">Scenario</th><th scope="col">Market / action</th><th scope="col">Size</th><th scope="col">Delay</th><th scope="col">Avg. price</th><th scope="col">Filled</th><th scope="col">Result</th></tr></thead><tbody id="rows"></tbody></table></div>
+          <p id="empty" class="empty">Run a batch to compare recorded execution scenarios.</p>
+          <div id="quality" class="quality">Source availability, fees and actual fills are not certified by this tool.</div>
+        </div>
+        <div class="detail-grid">
+          <section class="panel chart-panel"><div class="panel-heading"><div><h2>Delay &amp; average price</h2><p class="hint">Same market, action, size and decision time as the selected row.</p></div></div><div id="chart" class="chart" aria-live="polite"><p class="empty">Select a result to inspect its delay scenarios.</p></div><p class="chart-note">Recorded depth only. Chart values are for display; exact arithmetic is in the report.</p></section>
+          <section class="panel inspector"><div class="panel-heading"><h2>Selected scenario</h2><span id="selected-label" class="tag">—</span></div><dl id="inspect"><dt>Gross notional</dt><dd>—</dd><dt>Fees</dt><dd>Unknown</dd><dt>Net profit</dt><dd>Not calculated</dd></dl><div id="legs" class="legs"></div></section>
+        </div>
+        <details class="panel raw"><summary>Inspect the complete validation report</summary><pre id="raw">No report yet.</pre></details>
+      </section>
+    </div>
+    <footer><span>Offline replay · Rust engine <span id="version">0.2</span></span><span>A complete depth scenario is not a guaranteed fill or proof of profit.</span></footer>
+  </main>
+</body>
+</html>

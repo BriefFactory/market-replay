@@ -1,0 +1,96 @@
+{
+  "binary_sha256": "5158b376592ed82b2bf604419dc6101a5d340d49ce976c149a9c47c9f6a0b13e",
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "win32",
+  "workload": "synthetic Coinbase snapshot plus absolute-size deltas, one book/two asks",
+  "comparison": "Focused Python Decimal/hash reference; not parity with complete production engine",
+  "memory_scope": "Native process peak working set; not kernel, other processes or fleet RAM",
+  "rows": [
+    {
+      "records": 100000,
+      "bytes": 19534021,
+      "input_sha256": "e61256629b75eefb40c9f198135a374d2a77dfd3125760441d7f3f9c5be32345",
+      "repeats": 3,
+      "matched_checks": true,
+      "rust": {
+        "median_seconds": 0.33969439985230565,
+        "max_peak_working_set_bytes": 3457024,
+        "runs": [
+          {
+            "seconds": 0.3767475998029113,
+            "peak_working_set_bytes": 3457024
+          },
+          {
+            "seconds": 0.33725770004093647,
+            "peak_working_set_bytes": 3444736
+          },
+          {
+            "seconds": 0.33969439985230565,
+            "peak_working_set_bytes": 3444736
+          }
+        ]
+      },
+      "python_focused_reference": {
+        "median_seconds": 0.5769772999919951,
+        "max_peak_working_set_bytes": 22851584,
+        "runs": [
+          {
+            "seconds": 0.5778415999375284,
+            "peak_working_set_bytes": 22851584
+          },
+          {
+            "seconds": 0.5769772999919951,
+            "peak_working_set_bytes": 22839296
+          },
+          {
+            "seconds": 0.5663888002745807,
+            "peak_working_set_bytes": 22728704
+          }
+        ]
+      }
+    },
+    {
+      "records": 400000,
+      "bytes": 78784021,
+      "input_sha256": "0da40be82264526401013bb3d3df75bcf4820e3a7c9da070325c7baa9e595048",
+      "repeats": 3,
+      "matched_checks": true,
+      "rust": {
+        "median_seconds": 1.3553973999805748,
+        "max_peak_working_set_bytes": 3444736,
+        "runs": [
+          {
+            "seconds": 1.3553973999805748,
+            "peak_working_set_bytes": 3440640
+          },
+          {
+            "seconds": 1.350988000165671,
+            "peak_working_set_bytes": 3440640
+          },
+          {
+            "seconds": 1.3719598003663123,
+            "peak_working_set_bytes": 3444736
+          }
+        ]
+      },
+      "python_focused_reference": {
+        "median_seconds": 1.9804507000371814,
+        "max_peak_working_set_bytes": 22810624,
+        "runs": [
+          {
+            "seconds": 1.9804507000371814,
+            "peak_working_set_bytes": 22761472
+          },
+          {
+            "seconds": 1.9871880998834968,
+            "peak_working_set_bytes": 22810624
+          },
+          {
+            "seconds": 1.9774086000397801,
+            "peak_working_set_bytes": 22663168
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+[
+  {"venue":"kalshi","stream":"demo-session/sid2","instrument":"DEMO-YES","action":"buy_yes","quantity":"10","decision_ts_ms":1050,"latency_ms":0,"max_age_ms":500},
+  {"venue":"kalshi","stream":"demo-session/sid2","instrument":"DEMO-YES","action":"buy_yes","quantity":"10","decision_ts_ms":1050,"latency_ms":200,"max_age_ms":500},
+  {"venue":"coinbase","stream":"demo-btc","instrument":"BTC-USD","action":"buy","quantity":"1","decision_ts_ms":1050,"latency_ms":0,"max_age_ms":500},
+  {"venue":"coinbase","stream":"demo-btc","instrument":"BTC-USD","action":"buy","quantity":"1","decision_ts_ms":1050,"latency_ms":200,"max_age_ms":500},
+  {"venue":"coinbase","stream":"demo-btc","instrument":"BTC-USD","action":"buy","quantity":"2","decision_ts_ms":1050,"latency_ms":200,"max_age_ms":500},
+  {"venue":"coinbase","stream":"demo-btc","instrument":"BTC-USD","action":"buy","quantity":"1","decision_ts_ms":1050,"latency_ms":200,"max_age_ms":20}
+]

@@ -1,0 +1,49 @@
+[package]
+name = "market-replay"
+version = "0.4.0"
+default-run = "market-replay"
+edition = "2024"
+description = "Offline Kalshi and Coinbase book validation and deterministic depth replay"
+license = "MIT"
+
+[features]
+default = ["server"]
+server = ["dep:axum", "dep:tokio"]
+journal = ["dep:rusqlite"]
+fault-injection = ["journal"]
+lab = ["journal", "dep:tokio"]
+
+[[bin]]
+name = "market-lab"
+path = "src/lab_main.rs"
+required-features = ["lab"]
+
+[[bin]]
+name = "market-journal"
+path = "src/journal_main.rs"
+required-features = ["journal"]
+
+[[example]]
+name = "journal_fault_writer"
+path = "examples/journal_fault_writer.rs"
+required-features = ["fault-injection"]
+
+[[bin]]
+name = "flight-recorder"
+path = "src/bin/flight-recorder.rs"
+required-features = ["journal"]
+
+# Restore and Linux profiling use automatically discovered standalone binaries.
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["arbitrary_precision"] }
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+sha2 = "0.10"
+rusqlite = { version = "0.43", features = ["bundled", "limits"], optional = true }
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "tokio"], optional = true }
+tokio = { version = "1", features = ["rt-multi-thread", "net", "sync", "time", "signal", "process", "io-util"], optional = true }
+
+[profile.release]
+overflow-checks = true
+
